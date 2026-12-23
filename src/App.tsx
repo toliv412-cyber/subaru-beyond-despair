@@ -10,12 +10,14 @@ const particles = Array.from({ length: 22 }, (_, index) => ({
   delay: (index % 5) * 0.7,
 }))
 
+const imagePath = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`
+
 function SubaruPortrait() {
   return (
     <div className="portrait" aria-label="Retrato artístico original de Subaru Natsuki" role="img">
       <div className="portrait-aura aura-purple" />
       <div className="portrait-aura aura-orange" />
-      <img className="portrait-photo" src="/images/subaru-capa.png" alt="Subaru Natsuki" />
+      <img className="portrait-photo" src={imagePath('subaru-capa.png')} alt="Subaru Natsuki" />
       <svg viewBox="0 0 520 760" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="jacket" x1="130" y1="430" x2="440" y2="720" gradientUnits="userSpaceOnUse">
@@ -217,7 +219,7 @@ function App() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <img src="/images/subaru-despair.png" alt="Subaru observando inscrições luminosas em Lugnica" loading="lazy" />
+              <img src={imagePath('subaru-despair.png')} alt="Subaru observando inscrições luminosas em Lugnica" loading="lazy" />
             </motion.figure>
             <Reveal className="story-quote">
               <p>Salvar alguém começa por não abandonar a si mesmo.</p>
@@ -233,7 +235,7 @@ function App() {
         <section className="return-section" id="retorno">
           <motion.img
             className="return-photo"
-            src="/images/subaru-ciclos.png"
+            src={imagePath('subaru-ciclos.png')}
             alt="Retrato de Subaru em momento de hesitação"
             loading="lazy"
             initial={{ opacity: 0, x: -30 }}
@@ -304,7 +306,7 @@ function App() {
                   {item.spoiler && !spoilersVisible ? <p className="hidden-copy">Detalhe protegido contra spoilers.</p> : <p>{item.text}</p>}
                 </div>
                 {index === 3 && (
-                  <img className="timeline-photo" src="/images/subaru-caminho.png" alt="Subaru caminhando durante sua jornada" loading="lazy" />
+                  <img className="timeline-photo" src={imagePath('subaru-caminho.png')} alt="Subaru caminhando durante sua jornada" loading="lazy" />
                 )}
               </motion.article>
             ))}
@@ -353,7 +355,7 @@ function App() {
           <motion.div className="tribute-ring" animate={{ rotate: 360, scale: [1, 1.04, 1] }} transition={{ rotate: { duration: 30, repeat: Infinity, ease: 'linear' }, scale: { duration: 8, repeat: Infinity } }} />
           <div className="tribute-copy">
             <motion.div className="friend-avatar" initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.15 }}>
-              <img src="/images/firemars-avatar.png" alt="Retrato de Firemars" />
+              <img src={imagePath('firemars-avatar.png')} alt="Retrato de Firemars" />
             </motion.div>
             <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }}>Para Firemars.</motion.p>
             <Reveal>
