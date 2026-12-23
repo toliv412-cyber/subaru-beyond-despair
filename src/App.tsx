@@ -212,15 +212,9 @@ function App() {
         <section className="story-section" id="historia">
           <Reveal className="section-index"><span>01</span><span>Quem é Subaru</span></Reveal>
           <div className="story-layout">
-            <motion.figure
-              className="story-photo"
-              initial={{ clipPath: 'inset(0 100% 0 0)' }}
-              whileInView={{ clipPath: 'inset(0 0 0 0)' }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <figure className="story-photo">
               <img src={imagePath('subaru-despair.png')} alt="Subaru observando inscrições luminosas em Lugnica" loading="lazy" />
-            </motion.figure>
+            </figure>
             <Reveal className="story-quote">
               <p>Salvar alguém começa por não abandonar a si mesmo.</p>
             </Reveal>
